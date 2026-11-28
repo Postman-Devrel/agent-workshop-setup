@@ -6,9 +6,9 @@ This page only covers launching and configuring your environment. After that, fo
 
 ## 1. Create your codespace
 
-[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/postman-devrel-workshops/agent-workshop-setup?quickstart=1)
+[![Open in GitHub Codespaces](https://github.com/codespaces/badge.svg)](https://codespaces.new/Postman-Devrel/agent-workshop-setup?quickstart=1)
 
-Open https://codespaces.new/postman-devrel-workshops/agent-workshop-setup?quickstart=1 and sign in with your GitHub account. You do not need an invitation. A 2-core machine is enough.
+Open https://codespaces.new/Postman-Devrel/agent-workshop-setup?quickstart=1 and sign in with your GitHub account. You do not need an invitation. A 2-core machine is enough.
 
 The codespace starts from a prebuilt image, so it is ready in about a minute. Wait until the terminal is ready.
 
@@ -93,13 +93,13 @@ Delete your codespace at https://github.com/codespaces.
 
 Codespaces prebuilds are not available on this organization's plan, so `.devcontainer/devcontainer.json` pulls a prebuilt image instead of building the Dockerfile for every participant:
 
-`ghcr.io/postman-devrel-workshops/agent-workshop-image:latest`
+`ghcr.io/postman-devrel/agent-workshop-image:latest`
 
 The image contains the Postman CLI, Claude Code and the Postman plugin for Claude Code (installed as the `node` user, in `/home/node/.claude`). `post-create.sh` only installs the plugin if it is missing, then prints the next-step banner.
 
 **Rebuilds.** The `Build workshop image` workflow (`.github/workflows/build-image.yml`) builds `.devcontainer/Dockerfile` and pushes two tags: `latest` and the 7-character commit SHA. It runs on pushes to `main` that touch `.devcontainer/**`, every Monday at 05:00 UTC, and on demand (Actions > Build workshop image > Run workflow). `latest` is a moving tag and the Postman CLI and Claude Code are installed from their latest/stable channels, so rebuilding the same commit can give a different image. To roll back, retag a previous SHA tag as `latest`, or point `devcontainer.json` at a SHA tag.
 
-**One-time setup.** After the first successful run, make the package public, otherwise participants without access to this repo cannot pull it: https://github.com/orgs/postman-devrel-workshops/packages/container/agent-workshop-image/settings > Danger Zone > Change visibility > Public. Also check that the package is linked to this repository.
+**One-time setup.** After the first successful run, make the package public, otherwise participants without access to this repo cannot pull it: https://github.com/orgs/Postman-Devrel/packages/container/agent-workshop-image/settings > Danger Zone > Change visibility > Public. Also check that the package is linked to this repository.
 
 **Testing a change.** Change the Dockerfile on a branch, then:
 
